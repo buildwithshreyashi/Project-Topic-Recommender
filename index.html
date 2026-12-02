@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Topic Recommender | Find Your Next Project</title>
+  <meta name="description" content="Tell us your interests, skills, and career goal, and get project topic ideas that fit you.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="brand">Project Topic Recommender</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <h1>Find a project topic that fits you</h1>
+      <p>Tell us what you enjoy, what you already know, and where you want your career to go. We'll suggest project topics that match.</p>
+    </section>
+
+    <section class="panel">
+      <form id="topic-form" autocomplete="off">
+
+        <label class="field-label" for="interests">Your interests <span>(what do you enjoy?)</span></label>
+        <textarea id="interests" rows="3" placeholder="e.g. chatbots, language, helping students, music, sports"></textarea>
+
+        <label class="field-label" for="skills">Skills you already have <span>(comma separated)</span></label>
+        <input type="text" id="skills" placeholder="e.g. Python, SQL, HTML, CSS, machine learning">
+
+        <div class="row">
+          <div class="col">
+            <label class="field-label" for="goal">Career goal</label>
+            <select id="goal">
+              <option value="">Any</option>
+              <option value="data">Data Science &amp; Analytics</option>
+              <option value="ml">Machine Learning &amp; AI</option>
+              <option value="software">Software Development</option>
+              <option value="web">Web Development</option>
+              <option value="cyber">Cybersecurity</option>
+              <option value="cloud">Cloud &amp; DevOps</option>
+              <option value="design">UX/UI Design</option>
+              <option value="product">Product Management</option>
+            </select>
+          </div>
+          <div class="col">
+            <label class="field-label" for="level">Difficulty</label>
+            <select id="level">
+              <option value="any">Any level</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Find my project topics</button>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <h2>Recommended topics</h2>
+      <p class="results-note">Ranked by how closely each topic matches what you entered.</p>
+      <div id="result-list" class="result-list"></div>
+      <button type="button" id="again-btn" class="secondary-btn">Try different answers</button>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Your answers stay in your browser and are not stored.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
